@@ -29,7 +29,7 @@ function youtubeVideoId(url) {
 }
 
 function isYoutubeVideoId(id) {
-  return typeof id === "string" && /^[A-Za-z0-9_-]+$/.test(id);
+  return typeof id === "string" && /^[A-Za-z0-9_-]{11}$/.test(id);
 }
 
 function isTargetPage() {

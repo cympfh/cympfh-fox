@@ -38,7 +38,7 @@ jobs:
           path.write_text(json.dumps(data, indent=2) + "\n")
           PY
           mkdir -p dist
-          cp manifest.json content.js dist/
+          cp manifest.json content.js background.js grant.html grant.js dist/
           npm install -g web-ext
           web-ext sign \
             --source-dir dist \
