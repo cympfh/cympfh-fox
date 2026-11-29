@@ -61,7 +61,9 @@ function ensureButton() {
     });
   }
   if (!btn.isConnected) document.body.appendChild(btn);
-  btn.style.display = isTargetPage() ? "" : "none";
+  // Hide while any element is fullscreen (e.g. YouTube fullscreens the whole
+  // page, so a fixed button on <body> would float over the video).
+  btn.style.display = isTargetPage() && !document.fullscreenElement ? "" : "none";
 }
 
 function init() {
@@ -69,6 +71,7 @@ function init() {
   document.addEventListener("yt-navigate-finish", ensureButton);
   window.addEventListener("yt-navigate-finish", ensureButton);
   window.addEventListener("popstate", ensureButton);
+  document.addEventListener("fullscreenchange", ensureButton);
   let last = location.href;
   setInterval(() => {
     if (location.href !== last) {
